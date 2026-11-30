@@ -9,4 +9,9 @@ class ProductsProvider extends ChangeNotifier {
     productsModel = await ProductsService.getproducts();
     notifyListeners();
   }
+
+  Future<void> searchname({required String name}) async {
+    productsModel = await ProductsService.searchbyname(name: name);
+    notifyListeners();
+  }
 }
